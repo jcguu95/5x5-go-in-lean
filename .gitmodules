@@ -1,0 +1,3 @@
+[submodule "formalization"]
+	path = formalization
+	url = https://github.com/jcguu95/game-of-go-in-lean.git
