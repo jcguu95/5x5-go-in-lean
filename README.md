@@ -33,6 +33,10 @@ lake run audit GoFormal/FiveByFiveDraw.lean GoFormal.FiveByFive.draw
 
 For an accepted small example, select `GoFormal/ThreeByThreeDraw.lean`
 and `GoFormal.ThreeByThree.draw` instead. All board sizes share the same entry.
+The public entrance also has tested partial proof assignments, real Ctrl+C
+resume, and two-host assembly of the 1×1 theorem. These are small-board
+acceptance tests; full 4×4 remains incomplete.
+
 On Linux x86-64 with warm dependency caches and two proof workers, complete
 1×1–3×3 audits using frozen, hash-verified Rust inputs took approximately
 **41, 75 and 391 seconds**, with sampled peak aggregate RSS around **0.67 GiB**.
@@ -49,7 +53,10 @@ See [dependencies and audit details](formalization/docs/ReproducibleFullAudit.md
 
 The pinned [`formalization`](formalization) submodule contains all Lean code
 and the pinned, untrusted Rust producer. Trees and leaves are generated outside
-git. [Measurement evidence](formalization/evidence/incremental-public-entry-v51.json) is included.
+git. [Measurement evidence](formalization/evidence/incremental-public-entry-v51.json),
+[cross-host assembly](formalization/evidence/incremental-crosshost-assembly-v60.json),
+and [public interruption/resume](formalization/evidence/incremental-public-interrupt-v59.json)
+are included.
 
 External results: [Kharma and Schintke (2026)](https://arxiv.org/abs/2610.29414)
 report **5×6 has value 4**, and **6×6 remains unsolved**. Those are not Lean
