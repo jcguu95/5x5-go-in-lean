@@ -61,3 +61,8 @@ are included.
 External results: [Kharma and Schintke (2026)](https://arxiv.org/abs/2610.29414)
 report **5×6 has value 4**, and **6×6 remains unsolved**. Those are not Lean
 results of this project.
+
+The pinned implementation also passed clean-checkout 1×1–3×3 regressions of
+its storage warnings and final progress reporting.
+[Acceptance evidence](formalization/evidence/incremental-fresh-clone-v69.json)
+includes the unconditional theorem and its axiom list for each board.
