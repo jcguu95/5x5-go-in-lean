@@ -33,18 +33,23 @@ lake run audit GoFormal/FiveByFiveDraw.lean GoFormal.FiveByFive.draw
 
 For an accepted small example, select `GoFormal/ThreeByThreeDraw.lean`
 and `GoFormal.ThreeByThree.draw` instead. All board sizes share the same entry.
-The complete 1×1–3×3 audits took **69.0, 41.7 and 68.1 seconds**, with sampled
-peak aggregate RSS **4.03, 3.95 and 4.09 GiB**, on Linux x86-64 with existing
-caches and four threads. A cold setup downloads additional toolchains and packages.
+On Linux x86-64 with warm dependency caches and two proof workers, complete
+1×1–3×3 audits using frozen, hash-verified Rust inputs took approximately
+**41, 75 and 391 seconds**, with sampled peak aggregate RSS around **0.67 GiB**.
+These measurements include all Lean obligations and final theorem checks;
+they exclude Rust input generation. Different generated strategies can change
+the workload. A cold setup also downloads toolchains and packages.
 
 Append `--plan` or `--status` to inspect resources or saved progress. Ctrl+C
-stops the audit; rerun to reuse completed stages. `--jobs`, `--memory-gib`,
+stops the audit; rerun to reuse completed proof batches. Exact-state expansion
+checkpoints are saved when a dataset or proof store is configured. Rust search
+before export currently restarts after interruption. `--jobs`, `--workers`, `--batch-units`, `--memory-gib`,
 `--disk-gib`, `--hours` and `--work-dir` configure the external workspace.
 See [dependencies and audit details](formalization/docs/ReproducibleFullAudit.md).
 
 The pinned [`formalization`](formalization) submodule contains all Lean code
 and the pinned, untrusted Rust producer. Trees and leaves are generated outside
-git. [Measurement evidence](formalization/evidence/small-board-audits.json) is included.
+git. [Measurement evidence](formalization/evidence/incremental-public-entry-v51.json) is included.
 
 External results: [Kharma and Schintke (2026)](https://arxiv.org/abs/2610.29414)
 report **5×6 has value 4**, and **6×6 remains unsolved**. Those are not Lean
